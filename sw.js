@@ -61,6 +61,7 @@ self.addEventListener('activate', (event) => {
 self.addEventListener('fetch', (event) => {
   const req = event.request;
   if (req.method !== 'GET' || new URL(req.url).origin !== self.location.origin) return;
+  if (['/hilfe', '/help'].some((t) => new URL(req.url).pathname.includes(t))) return;
   // Downloads (Handbücher unter doku/) nie abfangen, sonst zeigt der Browser statt der PDF die App.
   if (new URL(req.url).pathname.includes('/doku/')) return;
   // Seitenaufrufe immer mit der gespeicherten Startseite beantworten.
